@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gramon Movie Knights</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: #f0f7ff;
+margin: 0;
+padding: 20px;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+h1 {
+text-align: center;
+color: #003366;
+}
+
+.ticket-form {
+background: white;
+padding: 20px;
+border-radius: 10px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+width: 350px;
+margin-bottom: 30px;
+}
+
+.seat-map {
+display: flex;
+flex-direction: column;
+gap: 15px;
+margin-top: 20px;
+justify-content: center;
+}
+
+.seat {
+width: 50px;
+height: 50px;
+background: #cce0ff;
+display: flex;
+justify-content: center;
+align-items: center;
+border-radius: 8px;
+cursor: pointer;
+border: 2px solid #00509e;
+font-weight: bold;
+}
+
+.seat.selected {
+background: #66a3ff;
+}
+
+.row-label {
+font-weight: bold;
+color: #003366;
+margin-right: 10px;
+width: 60px;
+text-align: right;
+}
+
+button {
+width: 100%;
+padding: 10px;
+font-size: 16px;
+border: none;
+background: #00509e;
+color: white;
+border-radius: 5px;
+cursor: pointer;
+margin-top: 15px;
+}
+
+button:hover {
+background: #003f7a;
+}
+</style>
+</head>
+<body>
+
+<h1>Gramon Movie Knights</h1>
+
+<div class="ticket-form">
+<h2>Reserve Your Free Ticket</h2>
+
+<label for="movie">Choose a Movie:</label>
+<select id="movie" style="width: 100%; padding: 8px; margin-top: 5px;">
+<option value="Frosty the Snowman - 10:00">Frosty the Snowman - 10:00</option>
+<option value="A Charlie Brown Christmas - 1:00">A Charlie Brown Christmas - 1:00</option>
+</select>
+
+<h3 style="margin-top: 20px;">Pick Your Seat:</h3>
+<div id="seat-map"></div>
+
+<button onclick="submitTicket()">Submit Ticket</button>
+
+<p id="confirmation" style="font-weight:bold; color:green; margin-top:10px;"></p>
+</div>
+
+<script>
+const rows = ['A', 'B', 'C', 'D', 'E'];
+const seatMap = document.getElementById('seat-map');
+let selectedSeat = null;
+
+function buildSeats() {
+seatMap.innerHTML = '';
+rows.forEach(row => {
+const rowContainer = document.createElement('div');
+rowContainer.style.display = 'flex';
+rowContainer.style.alignItems = 'center';
+rowContainer.style.gap = '10px';
+
+const rowLabel = document.createElement('div');
+rowLabel.textContent = `Row ${row}`;
+rowLabel.className = 'row-label';
+rowContainer.appendChild(rowLabel);
+
+for (let i = 1; i <= 5; i++) {
+const seat = document.createElement('div');
+seat.className = 'seat';
+seat.textContent = row + i;
+seat.onclick = () => selectSeat(seat, row + i);
+rowContainer.appendChild(seat);
+}
+
+seatMap.appendChild(rowContainer);
+});
+}
+});
+}
+
+function selectSeat(element, seatID) {
+const allSeats = document.querySelectorAll('.seat');
+allSeats.forEach(s => s.classList.remove('selected'));
+element.classList.add('selected');
+selectedSeat = seatID;
+}
+
+function submitTicket() {
+const movie = document.getElementById('movie').value;
+if (!selectedSeat) {
+alert('Please select a seat.');
+return;
+}
+
+document.getElementById('confirmation').textContent = `Ticket confirmed for ${movie}, Seat ${selectedSeat}!`;
+}
+
+buildSeats();
+</script>
+
+</body>
+</html>
